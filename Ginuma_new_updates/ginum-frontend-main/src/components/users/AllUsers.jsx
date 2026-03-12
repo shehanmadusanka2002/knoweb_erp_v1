@@ -14,8 +14,8 @@ const AllUsers = () => {
   const [newRole, setNewRole] = useState("");
   const navigate = useNavigate();
 
-  const companyId = sessionStorage.getItem("companyId");
-  const token = sessionStorage.getItem("auth_token");
+  const companyId = localStorage.getItem("companyId");
+  const token = localStorage.getItem("auth_token");
 
   const fetchUsers = async () => {
     try {

@@ -1,5 +1,6 @@
 package com.inventory.subscription.controller;
 
+import com.inventory.subscription.dto.SubscriptionDetailsDTO;
 import com.inventory.subscription.dto.UpgradeSubscriptionRequest;
 import com.inventory.subscription.model.CompanyTenant;
 import com.inventory.subscription.model.PaymentRecord;
@@ -231,6 +232,45 @@ public class SubscriptionController {
             return ResponseEntity.ok(subscriptions);
         } catch (Exception e) {
             log.error("Error getting subscriptions: {}", e.getMessage(), e);
+            return ResponseEntity.badRequest().build();
+        }
+    }
+
+    /**
+     * Get subscription details for Main Dashboard with planType and daysLeft
+     * GET /api/subscriptions/{orgId}/dashboard
+     * 
+     * Returns subscription details including:
+     * - planType: "TRIAL" or "PAID"
+     * - daysLeft: Days remaining until expiry (negative if expired)
+     * - statusMessage: Human-readable status
+     * 
+     * Example Response:
+     * [
+     *   {
+     *     "id": 1,
+     *     "orgId": 100,
+     *     "systemName": "GINUMA",
+     *     "planType": "TRIAL",
+     *     "daysLeft": 45,
+     *     "status": "TRIAL",
+     *     "trialEndDate": "2026-04-26",
+     *     "validUntil": "2026-04-26",
+     *     "isActive": true,
+     *     "statusMessage": "TRIAL subscription is active (45 days remaining)."
+     *   }
+     * ]
+     */
+    @GetMapping("/{orgId}/dashboard")
+    public ResponseEntity<List<SubscriptionDetailsDTO>> getSubscriptionDetailsForDashboard(@PathVariable Long orgId) {
+        try {
+            log.info("Dashboard request: Fetching subscription details for orgId={}", orgId);
+            List<SubscriptionDetailsDTO> details = 
+                subscriptionService.getSubscriptionDetailsForDashboard(orgId);
+            log.info("Dashboard response: Returning {} subscriptions for orgId={}", details.size(), orgId);
+            return ResponseEntity.ok(details);
+        } catch (Exception e) {
+            log.error("Error getting subscription details for dashboard: {}", e.getMessage(), e);
             return ResponseEntity.badRequest().build();
         }
     }

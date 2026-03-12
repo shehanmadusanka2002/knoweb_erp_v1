@@ -26,7 +26,7 @@ const CreateQuotation = () => {
   const [showCustomerModal, setShowCustomerModal] = useState(false);
   const [modalTransition, setModalTransition] = useState("");
 
-  const companyId = sessionStorage.getItem("companyId");
+  const companyId = localStorage.getItem("companyId");
 
   useEffect(() => {
     if (showCustomerModal) {

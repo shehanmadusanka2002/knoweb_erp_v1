@@ -14,7 +14,7 @@ const AllPayrolls = () => {
   const [expandedEmployee, setExpandedEmployee] = useState(null);
   const navigate = useNavigate();
 
-  const companyId = sessionStorage.getItem("companyId");
+  const companyId = localStorage.getItem("companyId");
 
   const fetchPayrolls = async () => {
     try {

@@ -39,6 +39,14 @@ public class CompanyTenant {
     private CompanyStatus status = CompanyStatus.ACTIVE;
 
     /**
+     * Plan type: "TRIAL" or "PAID"
+     * Distinguishes between trial and paid customers
+     */
+    @Column(name = "plan_type")
+    @Builder.Default
+    private String planType = "TRIAL";
+
+    /**
      * JSON column storing subscribed system codes
      * Examples: ["GINUMA"], ["INVENTORY"], ["GINUMA", "INVENTORY"]
      * Maps to database JSON column using JsonListConverter
@@ -64,6 +72,9 @@ public class CompanyTenant {
         createdAt = LocalDateTime.now();
         if (status == null) {
             status = CompanyStatus.ACTIVE;
+        }
+        if (planType == null || planType.isBlank()) {
+            planType = "TRIAL";
         }
         if (subscribedSystems == null) {
             subscribedSystems = new ArrayList<>();

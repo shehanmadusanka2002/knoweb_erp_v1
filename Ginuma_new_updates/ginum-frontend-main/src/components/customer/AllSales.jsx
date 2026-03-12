@@ -10,7 +10,7 @@ const AllSales = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const navigate = useNavigate();
 
-  const companyId = sessionStorage.getItem("companyId");
+  const companyId = localStorage.getItem("companyId");
 
   const fetchSalesOrders = async () => {
     try {

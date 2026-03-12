@@ -12,32 +12,28 @@ const SsoReceiver = () => {
     const orgId = searchParams.get('orgId');
 
     if (token) {
-      // Save authentication data to localStorage with keys Ginuma expects
+      // Save authentication data to localStorage ONLY (no sessionStorage)
       localStorage.setItem('auth_token', token);
       localStorage.setItem('token', token);
       
       // Also store with ginuma_ prefix for cross-app navigation
       localStorage.setItem('ginuma_token', token);
       
-      // Store in sessionStorage (required by Ginuma pages)
-      sessionStorage.setItem('auth_token', token);
-      
       if (refreshToken) {
         localStorage.setItem('ginuma_refreshToken', refreshToken);
-        sessionStorage.setItem('refresh_token', refreshToken);
+        localStorage.setItem('refresh_token', refreshToken);
       }
       
       if (userId) {
         localStorage.setItem('ginuma_userId', userId);
         localStorage.setItem('userId', userId);
-        sessionStorage.setItem('userId', userId);
       }
       
       if (orgId) {
         localStorage.setItem('ginuma_orgId', orgId);
         localStorage.setItem('orgId', orgId);
-        // Store as companyId in sessionStorage (Ginuma expects this key)
-        sessionStorage.setItem('companyId', orgId);
+        // Store as companyId in localStorage (Ginuma expects this key)
+        localStorage.setItem('companyId', orgId);
       }
 
       // Store timestamp for session management

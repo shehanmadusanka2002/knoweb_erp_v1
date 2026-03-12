@@ -86,7 +86,7 @@ const CreateGeneralJournalTransaction = () => {
         setIsLoadingAccounts(true);
         setAccountsError(null);
 
-        const companyId = sessionStorage.getItem("companyId");
+        const companyId = localStorage.getItem("companyId");
         if (!companyId) {
           throw new Error("Company ID not found in session storage");
         }
@@ -186,7 +186,7 @@ const CreateGeneralJournalTransaction = () => {
 
     setIsSubmitting(true);
     try {
-      const companyId = sessionStorage.getItem("companyId");
+      const companyId = localStorage.getItem("companyId");
       const payload = {
         entryType: "GENERAL_JOURNAL",
         entryDate: date, // Using the state for date input

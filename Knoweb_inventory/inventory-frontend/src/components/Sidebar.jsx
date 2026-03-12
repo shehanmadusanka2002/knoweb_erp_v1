@@ -36,7 +36,7 @@ const Sidebar = () => {
 
     const handleLogout = () => {
         logout();
-        window.location.href = '/login';
+        window.location.href = 'http://localhost:5173/login';
     };
 
     const getIndustryMenuItems = () => {

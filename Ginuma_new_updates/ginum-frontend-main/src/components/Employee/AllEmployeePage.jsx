@@ -28,8 +28,8 @@ const AllEmployeePage = () => {
 
   const fetchEmployees = async () => {
     try {
-      const companyId = sessionStorage.getItem("companyId");
-      const token = sessionStorage.getItem("auth_token");
+      const companyId = localStorage.getItem("companyId");
+      const token = localStorage.getItem("auth_token");
 
       if (!companyId || !token) {
         setError("Missing company ID or auth token.");
@@ -91,8 +91,8 @@ const AllEmployeePage = () => {
     );
     if (result.isConfirmed) {
       try {
-        const companyId = sessionStorage.getItem("companyId");
-        const token = sessionStorage.getItem("auth_token");
+        const companyId = localStorage.getItem("companyId");
+        const token = localStorage.getItem("auth_token");
 
         const response = await fetch(`${apiUrl}/api/employees/${companyId}/${employeeId}`, {
           method: "DELETE",

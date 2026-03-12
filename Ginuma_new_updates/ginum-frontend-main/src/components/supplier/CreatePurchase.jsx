@@ -87,7 +87,7 @@ const CreatePurchase = () => {
         setIsLoadingAccounts(true);
         setAccountsError(null);
 
-        const companyId = sessionStorage.getItem("companyId");
+        const companyId = localStorage.getItem("companyId");
         if (!companyId) {
           throw new Error("Company ID not found in session storage");
         }
@@ -129,7 +129,7 @@ const CreatePurchase = () => {
       try {
         setIsLoadingSuppliers(true);
         setSuppliersError(null);
-        const companyId = sessionStorage.getItem("companyId");
+        const companyId = localStorage.getItem("companyId");
         if (!companyId) return;
 
         const data = await api.get(`/api/suppliers/companies/${companyId}`);
@@ -147,7 +147,7 @@ const CreatePurchase = () => {
       try {
         setIsLoadingItems(true);
         setIsLoadingProjects(true);
-        const companyId = sessionStorage.getItem("companyId");
+        const companyId = localStorage.getItem("companyId");
         if (!companyId) return;
 
         const [itemsRes, projectsRes] = await Promise.all([
@@ -167,7 +167,7 @@ const CreatePurchase = () => {
 
     const fetchPoNumber = async () => {
       try {
-        const companyId = sessionStorage.getItem("companyId");
+        const companyId = localStorage.getItem("companyId");
         if (!companyId) return;
 
         const response = await api.get(`/api/${companyId}/purchase-orders/next-po-number`);

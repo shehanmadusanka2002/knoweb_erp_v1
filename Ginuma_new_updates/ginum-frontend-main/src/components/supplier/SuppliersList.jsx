@@ -10,8 +10,8 @@ const SuppliersList = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const navigate = useNavigate();
 
-  const companyId = sessionStorage.getItem("companyId");
-  const token = sessionStorage.getItem("auth_token");
+  const companyId = localStorage.getItem("companyId");
+  const token = localStorage.getItem("auth_token");
 
   const fetchSuppliers = async () => {
     try {

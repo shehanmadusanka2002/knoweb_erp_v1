@@ -39,8 +39,8 @@ const AddAccountForm = () => {
     e.preventDefault();
 
     // Get company ID and token from session storage
-    const companyId = sessionStorage.getItem("companyId");
-    const token = sessionStorage.getItem("auth_token");
+    const companyId = localStorage.getItem("companyId");
+    const token = localStorage.getItem("auth_token");
 
     if (!companyId) {
       Alert.error("Company ID is missing. Please log in again.");

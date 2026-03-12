@@ -13,7 +13,7 @@ const AllQuotations = () => {
   const [selectedQuotation, setSelectedQuotation] = useState(null);
   const [showDetailsModal, setShowDetailsModal] = useState(false);
 
-  const companyId = sessionStorage.getItem("companyId");
+  const companyId = localStorage.getItem("companyId");
 
   useEffect(() => {
     fetchQuotations();
@@ -98,7 +98,7 @@ const AllQuotations = () => {
       const response = await fetch(`${api.defaults.baseURL}/api/companies/${companyId}/quotations/${quotationId}/pdf`, {
         method: 'GET',
         headers: {
-          'Authorization': `Bearer ${localStorage.getItem("auth_token") || sessionStorage.getItem("auth_token")}`,
+          'Authorization': `Bearer ${localStorage.getItem("auth_token")}`,
         },
       });
 

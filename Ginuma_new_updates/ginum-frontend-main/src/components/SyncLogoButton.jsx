@@ -10,7 +10,7 @@ const SyncLogoButton = () => {
       setSyncing(true);
       setMessage('');
       
-      const companyId = sessionStorage.getItem('companyId');
+      const companyId = localStorage.getItem('companyId');
       if (!companyId) {
         setMessage('❌ Company ID not found');
         return;

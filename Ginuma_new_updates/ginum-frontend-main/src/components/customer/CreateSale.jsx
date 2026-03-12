@@ -84,7 +84,7 @@ const CreateSaleOrder = () => {
         setIsLoadingAccounts(true);
         setAccountsError(null);
 
-        const companyId = sessionStorage.getItem("companyId");
+        const companyId = localStorage.getItem("companyId");
         if (!companyId) {
           throw new Error("Company ID not found in session storage");
         }
@@ -129,8 +129,8 @@ const CreateSaleOrder = () => {
   useEffect(() => {
     const fetchCustomers = async () => {
       try {
-        const companyId = sessionStorage.getItem("companyId");
-        const token = sessionStorage.getItem("auth_token");
+        const companyId = localStorage.getItem("companyId");
+        const token = localStorage.getItem("auth_token");
         if (!companyId || !token) return;
 
         setIsLoadingCustomers(true);
@@ -150,7 +150,7 @@ const CreateSaleOrder = () => {
 
     const fetchItemsAndProjects = async () => {
       try {
-        const companyId = sessionStorage.getItem("companyId");
+        const companyId = localStorage.getItem("companyId");
         if (!companyId) return;
 
         setIsLoadingItemsProjects(true);
@@ -181,7 +181,7 @@ const CreateSaleOrder = () => {
 
     const fetchSoNumber = async () => {
       try {
-        const companyId = sessionStorage.getItem("companyId");
+        const companyId = localStorage.getItem("companyId");
         if (!companyId) return;
 
         const response = await api.get(`/api/sales-orders/company/${companyId}/next-so-number`);
@@ -243,7 +243,7 @@ const CreateSaleOrder = () => {
       return;
     }
 
-    const companyId = sessionStorage.getItem("companyId");
+    const companyId = localStorage.getItem("companyId");
     if (!companyId) {
       Alert.error("Company ID not found. Please log in again.");
       return;

@@ -19,7 +19,7 @@ export default function AgedReceivables() {
   useEffect(() => {
     const fetchAgedReceivables = async () => {
       try {
-        const companyId = sessionStorage.getItem("companyId");
+        const companyId = localStorage.getItem("companyId");
         if (!companyId) return;
 
         setLoading(true);

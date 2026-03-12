@@ -14,6 +14,7 @@ export interface SystemAccessResponse {
   companyName: string;
   contactEmail: string;
   status: 'ACTIVE' | 'BLOCKED' | 'PENDING';
+  planType?: 'TRIAL' | 'PAID'; // Plan type for the company
   subscribedSystems: string[];
   isActive: boolean;
   isBlocked: boolean;

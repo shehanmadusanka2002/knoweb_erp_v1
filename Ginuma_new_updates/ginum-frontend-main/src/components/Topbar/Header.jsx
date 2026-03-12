@@ -16,7 +16,6 @@ const Header = ({ toggleSidebar, isSidebarVisible }) => {
   // Function to handle logout
   const handleLogout = () => {
     localStorage.clear();
-    sessionStorage.clear();
     window.location.href = "http://localhost:5173/login";
   };
 
@@ -77,14 +76,14 @@ const Header = ({ toggleSidebar, isSidebarVisible }) => {
 
   useEffect(() => {
     const fetchCompanyData = async () => {
-      const companyId = sessionStorage.getItem("companyId");
-      const companyName = sessionStorage.getItem("companyName");
-      const storedLogo = sessionStorage.getItem("companyLogo");
-      const role = sessionStorage.getItem("role");
+      const companyId = localStorage.getItem("companyId");
+      const companyName = localStorage.getItem("companyName");
+      const storedLogo = localStorage.getItem("companyLogo");
+      const role = localStorage.getItem("role");
 
-      // Use sessionStorage logo immediately if available
+      // Use localStorage logo immediately if available
       if (storedLogo) {
-        console.log("🎨 Header: Using company logo from sessionStorage");
+        console.log("🎨 Header: Using company logo from localStorage");
         setCompanyProfile(prev => ({
           ...prev,
           name: companyName || prev.name,
@@ -128,9 +127,9 @@ const Header = ({ toggleSidebar, isSidebarVisible }) => {
     };
     fetchCompanyData();
 
-    // Also listen for logo updates in sessionStorage (e.g., after upload)
+    // Also listen for logo updates in localStorage (e.g., after upload)
     const interval = setInterval(() => {
-      const storedLogo = sessionStorage.getItem("companyLogo");
+      const storedLogo = localStorage.getItem("companyLogo");
       if (storedLogo) {
         setCompanyProfile(prev => ({
           ...prev,
@@ -144,7 +143,7 @@ const Header = ({ toggleSidebar, isSidebarVisible }) => {
 
   // Function to mark a notification as read
   const markNotificationAsRead = async (id) => {
-    const companyId = sessionStorage.getItem("companyId");
+    const companyId = localStorage.getItem("companyId");
     try {
       await api.put(`/api/companies/${companyId}/notifications/${id}/read`);
       setNotifications((prevNotifications) =>
@@ -166,7 +165,7 @@ const Header = ({ toggleSidebar, isSidebarVisible }) => {
 
   // Function to clear all notifications
   const clearAllNotifications = async () => {
-    const companyId = sessionStorage.getItem("companyId");
+    const companyId = localStorage.getItem("companyId");
     try {
       await api.delete(`/api/companies/${companyId}/notifications`);
       setNotifications([]);

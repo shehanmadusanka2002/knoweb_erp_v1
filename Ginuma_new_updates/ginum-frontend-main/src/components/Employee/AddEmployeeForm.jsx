@@ -24,8 +24,8 @@ const AddEmployeeForm = ({ employeeToEdit = null, onSuccess, onCancel }) => {
   });
 
   // Get company ID and token from session storage
-  const companyId = sessionStorage.getItem("companyId");
-  const token = sessionStorage.getItem("auth_token");
+  const companyId = localStorage.getItem("companyId");
+  const token = localStorage.getItem("auth_token");
   console.log("Company ID:", token, companyId);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [departments, setDepartments] = useState([]);

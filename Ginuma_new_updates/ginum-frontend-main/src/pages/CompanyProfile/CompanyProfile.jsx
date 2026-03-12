@@ -37,7 +37,7 @@ const CompanyProfile = () => {
 
   useEffect(() => {
     const fetchCompanyProfile = async () => {
-      const companyId = sessionStorage.getItem("companyId");
+      const companyId = localStorage.getItem("companyId");
       if (!companyId) {
         setError("Company ID not found in session.");
         setLoading(false);
@@ -92,7 +92,7 @@ const CompanyProfile = () => {
       return;
     }
 
-    const companyId = sessionStorage.getItem("companyId");
+    const companyId = localStorage.getItem("companyId");
     if (!companyId) {
       Alert.error("Company ID not found");
       return;
@@ -120,10 +120,10 @@ const CompanyProfile = () => {
           : "https://via.placeholder.com/150",
       });
 
-      // Update sessionStorage so sidebar shows new logo
+      // Update localStorage so sidebar shows new logo
       if (updatedCompany.companyLogoBase64) {
         const logoBase64 = `data:image/png;base64,${updatedCompany.companyLogoBase64}`;
-        sessionStorage.setItem('companyLogo', logoBase64);
+        localStorage.setItem('companyLogo', logoBase64);
         Alert.info('Please refresh the page to see the logo in sidebar');
       }
 

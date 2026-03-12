@@ -57,7 +57,7 @@ const DashboardPage = () => {
     const fetchDashboardStats = async () => {
       try {
         setIsLoading(true);
-        const companyId = sessionStorage.getItem("companyId");
+        const companyId = localStorage.getItem("companyId");
         if (companyId) {
           const response = await api.get(`/api/companies/${companyId}/dashboard/stats`);
           setFinanceStats(response);

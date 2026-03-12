@@ -821,7 +821,7 @@ const Pricing = () => {
     ];
 
     return (
-        <section id="pricing" className="py-24 bg-white">
+        <section id="pricing" className="py-24 bg-gradient-to-br from-gray-50 to-blue-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center mb-16">
                     <motion.h2
@@ -834,10 +834,10 @@ const Pricing = () => {
                     <p className="mt-4 text-xl text-gray-600 max-w-2xl mx-auto">
                         Choose the plan that fits your business needs.
                     </p>
-                    {/* Decorative Line (Optional, matches style consistency) */}
+                    {/* Decorative Line */}
                     <div className="flex justify-center items-center gap-2 mt-4 mb-4">
-                        <div className="h-1 w-8 bg-black rounded-full"></div>
-                        <div className="h-1 w-12 bg-sky-400 rounded-full"></div>
+                        <div className="h-1 w-8 bg-gray-900 rounded-full"></div>
+                        <div className="h-1 w-12 bg-blue-600 rounded-full"></div>
                     </div>
                 </div>
 
@@ -848,27 +848,26 @@ const Pricing = () => {
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ delay: index * 0.1 }}
-                            className={`relative bg-white rounded-2xl shadow-xl overflow-hidden border ${plan.recommended
-                                ? 'border-sky-400 scale-105 z-10'
-                                : 'border-gray-100 hover:border-sky-200 hover:scale-100'
-                                } transition-all duration-300 flex flex-col`} // Added flex flex-col
+                            className={`relative bg-white rounded-3xl shadow-2xl overflow-hidden border-2 ${plan.recommended
+                                ? 'border-blue-500 ring-4 ring-blue-100 scale-105 z-10'
+                                : 'border-gray-200'
+                                } transition-all duration-300 flex flex-col`}
                         >
                             {plan.recommended && (
-                                <div className="absolute top-0 inset-x-0 h-2 bg-sky-400" />
+                                <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-blue-600 to-purple-600" />
                             )}
 
                             <div className="p-8 flex-grow flex flex-col">
                                 <h3 className="text-xl font-extrabold text-gray-900 mb-2 uppercase tracking-wide text-center">{plan.name}</h3>
                                 <div className="flex items-center justify-center mb-6">
-                                    <span className="text-3xl font-bold text-sky-400">{plan.price}</span>
-                                    <span className="text-sky-300 ml-1 font-medium">{plan.period}</span>
+                                    <span className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">{plan.price}</span>
+                                    <span className="text-gray-600 ml-1 font-medium">{plan.period}</span>
                                 </div>
-                                {/* Center text alignment based on image style usually implies simpler card */}
 
                                 <ul className="space-y-4 mb-8 flex-grow">
                                     {plan.features.map((feature, i) => (
-                                        <li key={i} className="flex items-center text-gray-600">
-                                            <Check className="w-4 h-4 text-sky-500 mr-3 flex-shrink-0" />
+                                        <li key={i} className="flex items-center text-gray-700">
+                                            <Check className="w-4 h-4 text-emerald-600 mr-3 flex-shrink-0" />
                                             <span className="text-sm font-medium">{feature}</span>
                                         </li>
                                     ))}
@@ -882,10 +881,10 @@ const Pricing = () => {
 
                                 <div className="mt-auto">
                                     <button 
-                                        onClick={() => handleChoosePlan(plan)}
-                                        className={`w-full py-3 px-6 rounded-xl font-bold transition-all duration-300 transform hover:-translate-y-1 ${plan.recommended
-                                        ? 'bg-sky-400 text-white shadow-lg hover:bg-sky-500'
-                                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                                        disabled
+                                        className={`w-full py-3 px-6 rounded-xl font-bold cursor-not-allowed transition-all duration-300 ${plan.recommended
+                                        ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg opacity-60'
+                                        : 'bg-gray-200 text-gray-500 opacity-60'
                                         }`}>
                                         Choose Plan
                                     </button>

@@ -40,7 +40,7 @@ const CompanyInformationSettings = () => {
     }, []);
 
     const fetchCompanyData = async () => {
-        const companyId = sessionStorage.getItem("companyId");
+        const companyId = localStorage.getItem("companyId");
         if (!companyId) {
             setError("Company ID not found in session.");
             setLoading(false);
@@ -104,7 +104,7 @@ const CompanyInformationSettings = () => {
             return;
         }
 
-        const companyId = sessionStorage.getItem("companyId");
+        const companyId = localStorage.getItem("companyId");
         if (!companyId) {
             Alert.error("Company ID not found");
             return;
@@ -129,7 +129,7 @@ const CompanyInformationSettings = () => {
             // Update logo in sidebar by refreshing the auth data
             const logoBase64 = company.companyLogoBase64;
             if (logoBase64) {
-                sessionStorage.setItem("companyLogo", `data:image/png;base64,${logoBase64}`);
+                localStorage.setItem("companyLogo", `data:image/png;base64,${logoBase64}`);
             }
         } catch (err) {
             console.error("Error uploading logo:", err);

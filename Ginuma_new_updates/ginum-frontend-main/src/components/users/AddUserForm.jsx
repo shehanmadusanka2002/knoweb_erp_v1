@@ -25,8 +25,8 @@ const AddUserForm = () => {
   const [modalTransition, setModalTransition] = useState("opacity-0 invisible");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const companyId = sessionStorage.getItem("companyId");
-  const token = sessionStorage.getItem("auth_token");
+  const companyId = localStorage.getItem("companyId");
+  const token = localStorage.getItem("auth_token");
 
   useEffect(() => {
     if (showModal) {

@@ -16,7 +16,7 @@ function BalanceSheet() {
 
     try {
       setIsLoading(true);
-      const companyId = sessionStorage.getItem("companyId");
+      const companyId = localStorage.getItem("companyId");
       const response = await api.get(
         `/api/companies/${companyId}/reports/balance-sheet`,
         {

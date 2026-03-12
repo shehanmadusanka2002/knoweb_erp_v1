@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import {
-    Users, Clock, DollarSign, BarChart2, CheckCircle,
+    Users, Clock, DollarSign, BarChart2, CheckCircle, Check,
     FileText, Globe, ShieldCheck, Cloud, Calculator,
     TrendingUp, Home, Mail, Phone, Package, Menu, X,
     ArrowRight, Layers, Database, Zap, Star, RotateCw
@@ -25,7 +25,7 @@ export default function LandingPage() {
 
     const pricingPlans = [
         {
-            name: "Starter Bundle",
+            name: "STARTER",
             price: "$49",
             period: "/mo",
             description: "Perfect for small businesses starting their automation journey.",
@@ -36,31 +36,53 @@ export default function LandingPage() {
                 "5 User Accounts",
                 "Standard Support"
             ],
-            color: "bg-gray-100",
-            textColor: "text-gray-900",
-            buttonColor: "bg-slate-900",
+            unavailable: [
+                "Payroll Processing",
+                "Multi-warehouse Support",
+                "Advanced Analytics",
+                "API Access"
+            ],
             popular: false
         },
         {
-            name: "Growth Suite",
+            name: "BUSINESS",
             price: "$99",
             period: "/mo",
             description: "All-in-one power for growing companies needing full control.",
+            features: [
+                "Advanced Accounting & Invoicing",
+                "Full HR Management",
+                "Multi-warehouse Inventory",
+                "15 User Accounts",
+                "Standard Analytics",
+                "Priority Support"
+            ],
+            unavailable: [
+                "Payroll Automation",
+                "AI-Powered Analytics",
+                "API Access"
+            ],
+            popular: true
+        },
+        {
+            name: "PREMIUM",
+            price: "$149",
+            period: "/mo",
+            description: "Complete enterprise solution with all features included.",
             features: [
                 "Advanced Accounting & Invoicing",
                 "Full HR & Payroll Automation",
                 "Multi-warehouse Inventory",
                 "Unlimited Users",
                 "AI-Powered Analytics",
-                "Priority 24/7 Support"
+                "Priority 24/7 Support",
+                "API Access"
             ],
-            color: "bg-sky-500",
-            textColor: "text-white",
-            buttonColor: "bg-white text-sky-600",
-            popular: true
+            unavailable: [],
+            popular: false
         },
         {
-            name: "Enterprise",
+            name: "ENTERPRISE",
             price: "Custom",
             period: "",
             description: "Tailored solutions for large-scale operations and compliance.",
@@ -71,9 +93,7 @@ export default function LandingPage() {
                 "Advanced Security Compliance (SSO)",
                 "Custom Reporting Engine"
             ],
-            color: "bg-white border border-gray-200",
-            textColor: "text-gray-900",
-            buttonColor: "bg-slate-900",
+            unavailable: [],
             popular: false
         }
     ];
@@ -431,51 +451,70 @@ export default function LandingPage() {
             </section>
 
             {/* ================= UNIFIED PRICING ================= */}
-            <section id="pricing" className="py-24 bg-slate-50">
+            <section id="pricing" className="py-24 bg-gradient-to-br from-gray-50 to-blue-50">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center max-w-3xl mx-auto mb-16">
-                        <span className="text-sky-600 font-bold uppercase tracking-wider text-sm">Simple Pricing</span>
-                        <h2 className="text-4xl font-extrabold text-slate-900 mt-2 mb-4">One Price. Everything Included.</h2>
-                        <p className="text-lg text-slate-600">Choose the package that fits your business scale. No hidden fees.</p>
+                        <span className="text-blue-600 font-bold uppercase tracking-wider text-sm">Simple Pricing</span>
+                        <h2 className="text-4xl font-extrabold text-gray-900 mt-2 mb-4">One Price. Everything Included.</h2>
+                        <p className="text-lg text-gray-600">Choose the package that fits your business scale. No hidden fees.</p>
+                        <div className="flex justify-center items-center gap-2 mt-4 mb-4">
+                            <div className="h-1 w-8 bg-gray-900 rounded-full"></div>
+                            <div className="h-1 w-12 bg-blue-600 rounded-full"></div>
+                        </div>
                     </div>
 
-                    <div className="grid md:grid-cols-3 gap-8 items-center">
+                    <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
                         {pricingPlans.map((plan, i) => (
                             <motion.div
                                 key={i}
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 transition={{ delay: i * 0.1 }}
-                                className={`relative p-8 rounded-3xl ${plan.popular ? 'shadow-2xl scale-105 z-10' : 'shadow-none border border-gray-200'} ${plan.color} ${plan.textColor}`}
+                                className={`relative bg-white rounded-3xl shadow-2xl overflow-hidden border-2 ${
+                                    plan.popular
+                                        ? 'border-blue-500 ring-4 ring-blue-100 scale-105 z-10'
+                                        : 'border-gray-200'
+                                } transition-all duration-300 flex flex-col`}
                             >
                                 {plan.popular && (
-                                    <div className="absolute top-0 right-0 bg-yellow-400 text-black text-xs font-bold px-3 py-1 rounded-bl-xl rounded-tr-3xl uppercase tracking-wider">
-                                        Best Value
-                                    </div>
+                                    <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-blue-600 to-purple-600" />
                                 )}
-                                <h3 className="text-2xl font-bold mb-2">{plan.name}</h3>
-                                <p className={`mb-6 opacity-80 ${plan.popular ? 'text-sky-100' : 'text-gray-500'}`}>{plan.description}</p>
+                                
+                                <div className="p-8 flex-grow flex flex-col">
+                                    <h3 className="text-xl font-extrabold text-gray-900 mb-2 uppercase tracking-wide text-center">{plan.name}</h3>
+                                    <p className="mb-4 text-gray-600 text-sm text-center">{plan.description}</p>
 
-                                <div className="mb-8">
-                                    <span className="text-5xl font-extrabold">{plan.price}</span>
-                                    <span className="text-lg opacity-80 font-medium">{plan.period}</span>
+                                    <div className="flex items-center justify-center mb-6">
+                                        <span className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">{plan.price}</span>
+                                        <span className="text-gray-600 ml-1 font-medium">{plan.period}</span>
+                                    </div>
+
+                                    <ul className="space-y-4 mb-8 flex-grow">
+                                        {plan.features.map((feature, idx) => (
+                                            <li key={idx} className="flex items-center text-gray-700">
+                                                <Check className="w-4 h-4 text-emerald-600 mr-3 flex-shrink-0" />
+                                                <span className="text-sm font-medium">{feature}</span>
+                                            </li>
+                                        ))}
+                                        {plan.unavailable && plan.unavailable.map((feature, idx) => (
+                                            <li key={idx} className="flex items-center text-gray-400">
+                                                <X className="w-4 h-4 text-gray-300 mr-3 flex-shrink-0" />
+                                                <span className="text-sm line-through decoration-gray-300">{feature}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+
+                                    <button
+                                        disabled
+                                        className={`w-full py-3 px-6 rounded-xl font-bold cursor-not-allowed transition-all duration-300 ${
+                                            plan.popular
+                                                ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg opacity-60'
+                                                : 'bg-gray-200 text-gray-500 opacity-60'
+                                        }`}
+                                    >
+                                        Choose {plan.name}
+                                    </button>
                                 </div>
-
-                                <ul className="space-y-4 mb-8">
-                                    {plan.features.map((feature, idx) => (
-                                        <li key={idx} className="flex items-center gap-3">
-                                            <CheckCircle className={`w-5 h-5 flex-shrink-0 ${plan.popular ? 'text-white' : 'text-sky-500'}`} />
-                                            <span className="font-medium">{feature}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-
-                                <button 
-                                    onClick={() => handleChoosePlan(plan)}
-                                    className={`w-full py-4 rounded-xl font-bold transition-transform active:scale-95 ${plan.popular ? 'bg-white text-sky-600 hover:bg-gray-50' : 'bg-slate-900 text-white hover:bg-slate-800'}`}
-                                >
-                                    Choose {plan.name}
-                                </button>
                             </motion.div>
                         ))}
                     </div>

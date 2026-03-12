@@ -5,6 +5,7 @@ import {
     DollarSign,
     BarChart2,
     CheckCircle,
+    Check,
     Menu,
     X,
     FileText,
@@ -319,55 +320,151 @@ function Pricing() {
 
     const plans = [
         {
-            name: "Starter",
-            price: "$19",
-            features: ["Product Tracking", "Stock Alerts", "Basic Reports"]
+            name: "STARTER",
+            price: "$15",
+            period: "/mo",
+            features: [
+                "Product Tracking",
+                "Stock Alerts",
+                "Single User",
+                "Supplier Management",
+                "Basic Reports"
+            ],
+            unavailable: [
+                "Multi-Warehouse",
+                "Purchase Orders",
+                "Inventory Analytics",
+                "API Access"
+            ],
+            recommended: false
         },
         {
-            name: "Business",
-            price: "$49",
-            features: ["Orders & Suppliers", "Inventory Analytics", "Cloud Backup"]
+            name: "BASIC",
+            price: "$29",
+            period: "/mo",
+            features: [
+                "Product Management",
+                "Stock Tracking",
+                "3 Users",
+                "Supplier Management",
+                "Standard Reports"
+            ],
+            unavailable: [
+                "Multi-Warehouse",
+                "Purchase Orders",
+                "Inventory Analytics",
+                "API Access"
+            ],
+            recommended: false
         },
         {
-            name: "Enterprise",
+            name: "STANDARD",
+            price: "$59",
+            period: "/mo",
+            features: [
+                "Product Management",
+                "Stock Tracking",
+                "5 Users",
+                "Supplier Management",
+                "Advanced Reports",
+                "Multi-Warehouse",
+                "Purchase Orders"
+            ],
+            unavailable: [
+                "Inventory Analytics",
+                "API Access"
+            ],
+            recommended: true
+        },
+        {
+            name: "PREMIUM",
             price: "$99",
-            features: ["Unlimited Products", "Advanced Reports", "Priority Support"]
+            period: "/mo",
+            features: [
+                "Product Management",
+                "Stock Tracking",
+                "Unlimited Users",
+                "Supplier Management",
+                "Advanced Reports",
+                "Multi-Warehouse",
+                "Purchase Orders",
+                "Inventory Analytics",
+                "API Access"
+            ],
+            unavailable: [],
+            recommended: false
         }
     ];
 
     return (
-        <section id="pricing" className="py-24 px-4 sm:px-6 lg:px-8 bg-white">
+        <section id="pricing" className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-50 to-blue-50">
             <div className="max-w-7xl mx-auto">
-                <h2 className="text-4xl font-extrabold text-center text-gray-900 mb-16">
-                    Pricing Plans
-                </h2>
+                <div className="text-center mb-16">
+                    <h2 className="text-3xl font-bold text-gray-900 sm:text-4xl">
+                        Our Packages
+                    </h2>
+                    <p className="mt-4 text-xl text-gray-600 max-w-2xl mx-auto">
+                        Select the ideal inventory management solution for your business
+                    </p>
+                    <div className="flex justify-center items-center gap-2 mt-4 mb-4">
+                        <div className="h-1 w-8 bg-gray-900 rounded-full"></div>
+                        <div className="h-1 w-12 bg-blue-600 rounded-full"></div>
+                    </div>
+                </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {plans.map((p, i) => (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+                    {plans.map((plan, index) => (
                         <div
-                            key={i}
-                            className="bg-white rounded-3xl p-10 text-center shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 hover:shadow-xl transition-shadow duration-300 flex flex-col"
+                            key={index}
+                            className={`relative bg-white rounded-3xl shadow-2xl overflow-hidden border-2 ${
+                                plan.recommended
+                                    ? 'border-blue-500 ring-4 ring-blue-100 scale-105 z-10'
+                                    : 'border-gray-200'
+                            } transition-all duration-300 flex flex-col`}
                         >
-                            <h3 className="text-2xl font-bold text-gray-900 mb-4">{p.name}</h3>
-                            <p className="text-5xl font-extrabold text-sky-400 mb-8">
-                                {p.price}
-                            </p>
-                            <div className="flex justify-center mb-8 flex-grow">
-                                <ul className="space-y-4 text-gray-600 text-left">
-                                    {p.features.map((f, idx) => (
-                                        <li key={idx} className="flex items-center gap-3">
-                                            <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0" fill="currentColor" stroke="white" />
-                                            <span className="font-medium text-gray-500">{f}</span>
+                            {plan.recommended && (
+                                <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-blue-600 to-purple-600" />
+                            )}
+
+                            <div className="p-8 flex-grow flex flex-col">
+                                <h3 className="text-xl font-extrabold text-gray-900 mb-2 uppercase tracking-wide text-center">
+                                    {plan.name}
+                                </h3>
+                                <div className="flex items-center justify-center mb-6">
+                                    <span className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                                        {plan.price}
+                                    </span>
+                                    <span className="text-gray-600 ml-1 font-medium">{plan.period}</span>
+                                </div>
+
+                                <ul className="space-y-4 mb-8 flex-grow">
+                                    {plan.features.map((feature, i) => (
+                                        <li key={i} className="flex items-center text-gray-700">
+                                            <Check className="w-4 h-4 text-emerald-600 mr-3 flex-shrink-0" />
+                                            <span className="text-sm font-medium">{feature}</span>
+                                        </li>
+                                    ))}
+                                    {plan.unavailable.map((feature, i) => (
+                                        <li key={i} className="flex items-center text-gray-400">
+                                            <X className="w-4 h-4 text-gray-300 mr-3 flex-shrink-0" />
+                                            <span className="text-sm line-through decoration-gray-300">{feature}</span>
                                         </li>
                                     ))}
                                 </ul>
+
+                                <div className="mt-auto">
+                                    <button
+                                        disabled
+                                        className={`w-full py-3 px-6 rounded-xl font-bold cursor-not-allowed transition-all duration-300 ${
+                                            plan.recommended
+                                                ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg opacity-60'
+                                                : 'bg-gray-200 text-gray-500 opacity-60'
+                                        }`}
+                                    >
+                                        Choose Plan
+                                    </button>
+                                </div>
                             </div>
-                            <button 
-                                onClick={() => handleChoosePlan(p)}
-                                className="w-full px-8 py-3 bg-sky-400 text-white font-bold rounded-full hover:bg-sky-500 transition-colors shadow-md"
-                            >
-                                Choose Plan
-                            </button>
                         </div>
                     ))}
                 </div>

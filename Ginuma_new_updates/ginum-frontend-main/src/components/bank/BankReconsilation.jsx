@@ -16,7 +16,7 @@ function BankReconsilation() {
   const fetchBankAccounts = async () => {
     try {
       setIsLoading(true);
-      const companyId = sessionStorage.getItem("companyId");
+      const companyId = localStorage.getItem("companyId");
       if (!companyId) return;
 
       const response = await api.get(`/api/companies/${companyId}/accounts`);
@@ -44,7 +44,7 @@ function BankReconsilation() {
       }
 
       setIsLoadingReconciliation(true);
-      const companyId = sessionStorage.getItem("companyId");
+      const companyId = localStorage.getItem("companyId");
       const selectedBank = bankAccounts.find(b => b.accountCode === selectedBankCode);
 
       if (!selectedBank) {
@@ -97,7 +97,7 @@ function BankReconsilation() {
       const transaction = transactions.find(t => t.id === id);
       if (!transaction) return;
 
-      const companyId = sessionStorage.getItem("companyId");
+      const companyId = localStorage.getItem("companyId");
       const newReconciledStatus = !transaction.cleared;
 
       // Optimistically update UI

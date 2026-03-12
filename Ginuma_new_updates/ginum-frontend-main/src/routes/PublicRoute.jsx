@@ -4,7 +4,7 @@ import { Navigate, Outlet } from "react-router-dom";
 // PublicRoute component to restrict access to authenticated users
 const PublicRoute = ({ children }) => {
   // Check if the user is already authenticated
-  const authToken = localStorage.getItem("auth_token") || sessionStorage.getItem("auth_token");
+  const authToken = localStorage.getItem("auth_token");
   const isAuthenticated = !!authToken; // Convert to boolean
 // false
   // const isAuthenticated = false;

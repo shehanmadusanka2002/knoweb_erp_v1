@@ -18,7 +18,7 @@ const DepartmentsList = () => {
 
   const fetchDepartments = async () => {
     try {
-      const companyId = sessionStorage.getItem("companyId");
+      const companyId = localStorage.getItem("companyId");
 
       if (!companyId) {
         throw new Error("Missing company ID");
@@ -50,7 +50,7 @@ const DepartmentsList = () => {
   const handleAddDepartment = async () => {
     if (newDepartment.name && newDepartment.code) {
       try {
-        const companyId = sessionStorage.getItem("companyId");
+        const companyId = localStorage.getItem("companyId");
         await api.post(`/api/${companyId}/departments`, {
           name: newDepartment.name,
           code: newDepartment.code,
@@ -77,7 +77,7 @@ const DepartmentsList = () => {
   const handleUpdateDepartment = async () => {
     if (currentDepartment.name && currentDepartment.code) {
       try {
-        const companyId = sessionStorage.getItem("companyId");
+        const companyId = localStorage.getItem("companyId");
         await api.put(`/api/${companyId}/departments/${currentDepartment.id}`, {
           name: currentDepartment.name,
           code: currentDepartment.code,
@@ -103,7 +103,7 @@ const DepartmentsList = () => {
     );
     if (result.isConfirmed) {
       try {
-        const companyId = sessionStorage.getItem("companyId");
+        const companyId = localStorage.getItem("companyId");
         await api.delete(`/api/${companyId}/departments/${departmentId}`);
         Alert.success("Department deleted successfully!");
         fetchDepartments();

@@ -17,6 +17,7 @@ C:\Users\Shehan\Desktop\new_erp\subscription-service\backend\src\main\java\com\i
 C:\Users\Shehan\Desktop\new_erp\subscription-service\backend\src\main\java\com\inventory\subscription\enums\CompanyStatus.java
 C:\Users\Shehan\Desktop\new_erp\subscription-service\backend\src\main\java\com\inventory\subscription\model\PaymentRecord.java
 C:\Users\Shehan\Desktop\new_erp\subscription-service\backend\src\main\java\com\inventory\subscription\dto\RegisterCompanyRequest.java
+C:\Users\Shehan\Desktop\new_erp\subscription-service\backend\src\main\java\com\inventory\subscription\dto\SubscriptionDetailsDTO.java
 C:\Users\Shehan\Desktop\new_erp\subscription-service\backend\src\main\java\com\inventory\subscription\enums\PaymentApprovalStatus.java
 C:\Users\Shehan\Desktop\new_erp\subscription-service\backend\src\main\java\com\inventory\subscription\controller\SubscriptionAccessController.java
 C:\Users\Shehan\Desktop\new_erp\subscription-service\backend\src\main\java\com\inventory\subscription\exception\CompanyNotFoundException.java

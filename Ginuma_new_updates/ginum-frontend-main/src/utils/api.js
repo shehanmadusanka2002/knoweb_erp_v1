@@ -17,8 +17,8 @@ api.interceptors.request.use(
   (config) => {
     // Try multiple token storage locations (SSO stores in both places)
     const token = 
-      sessionStorage.getItem("auth_token") ||
-      sessionStorage.getItem("token") ||
+      localStorage.getItem("auth_token") ||
+      localStorage.getItem("token") ||
       localStorage.getItem("auth_token") ||
       localStorage.getItem("token") ||
       localStorage.getItem("ginuma_token");

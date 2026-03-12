@@ -15,7 +15,7 @@ const InventoryDashboard = () => {
   const [notes, setNotes] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const companyId = sessionStorage.getItem("companyId");
+  const companyId = localStorage.getItem("companyId");
 
   // Fetch all stock levels from backend
   const fetchInventory = async () => {

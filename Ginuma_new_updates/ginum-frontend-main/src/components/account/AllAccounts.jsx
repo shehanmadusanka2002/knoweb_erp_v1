@@ -52,7 +52,7 @@ function AllAccounts() {
   const fetchAccounts = async () => {
     try {
       setIsLoading(true);
-      const companyId = sessionStorage.getItem("companyId");
+      const companyId = localStorage.getItem("companyId");
       if (!companyId) {
         Alert.error("Company ID not found");
         return;

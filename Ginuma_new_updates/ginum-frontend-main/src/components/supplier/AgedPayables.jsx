@@ -10,8 +10,8 @@ export default function AgedPayables() {
   const [page, setPage] = useState(1);
   const itemsPerPage = 10;
 
-  const companyId = sessionStorage.getItem("companyId");
-  const token = sessionStorage.getItem("auth_token");
+  const companyId = localStorage.getItem("companyId");
+  const token = localStorage.getItem("auth_token");
 
   useEffect(() => {
     const fetchPayables = async () => {

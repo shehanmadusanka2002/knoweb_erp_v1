@@ -96,8 +96,8 @@ export default function AddSupplierForm() {
     if (isValid) {
       setIsSubmitting(true);
       try {
-        const companyId = sessionStorage.getItem("companyId");
-        const token = sessionStorage.getItem("auth_token");
+        const companyId = localStorage.getItem("companyId");
+        const token = localStorage.getItem("auth_token");
 
         if (!companyId || !token) {
           Alert.error("Please login first");

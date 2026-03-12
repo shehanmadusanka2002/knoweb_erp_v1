@@ -4,8 +4,8 @@ import Alert from "../../components/Alert/Alert";
 
 const AddDepartmentForm = ({ onSuccess }) => {
   // Get company ID and token from session storage
-  const companyId = sessionStorage.getItem("companyId");
-  const token = sessionStorage.getItem("auth_token");
+  const companyId = localStorage.getItem("companyId");
+  const token = localStorage.getItem("auth_token");
 
   const [formData, setFormData] = useState({
     name: "",

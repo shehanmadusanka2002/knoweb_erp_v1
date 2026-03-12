@@ -24,7 +24,7 @@ const NewProjectForm = () => {
   const [isLoadingCode, setIsLoadingCode] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
 
-  const companyId = sessionStorage.getItem("companyId");
+  const companyId = localStorage.getItem("companyId");
 
   // Fetch auto-generated project code from backend on mount
   const fetchNextCode = async () => {

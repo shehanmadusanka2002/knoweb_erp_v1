@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom';
 
 const CreatePayroll = () => {
   const navigate = useNavigate();
-  const companyId = sessionStorage.getItem("companyId");
+  const companyId = localStorage.getItem("companyId");
 
   const [formData, setFormData] = useState({
     payPeriodStart: '',

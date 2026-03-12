@@ -30,7 +30,7 @@ const MoneyTransaction = ({ type = "spend" }) => {
   const [showAccountModal, setShowAccountModal] = useState(false);
   const [modalTransition, setModalTransition] = useState("");
 
-  const companyId = sessionStorage.getItem("companyId");
+  const companyId = localStorage.getItem("companyId");
 
   useEffect(() => {
     if (showContactModal || showAccountModal) {

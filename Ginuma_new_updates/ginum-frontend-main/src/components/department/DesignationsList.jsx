@@ -16,7 +16,7 @@ const DesignationsList = () => {
 
     const fetchDesignations = async () => {
         try {
-            const companyId = sessionStorage.getItem("companyId");
+            const companyId = localStorage.getItem("companyId");
 
             if (!companyId) {
                 throw new Error("Missing company ID");
@@ -61,7 +61,7 @@ const DesignationsList = () => {
     const handleUpdateDesignation = async () => {
         if (currentDesignation.name && currentDesignation.departmentCode) {
             try {
-                const companyId = sessionStorage.getItem("companyId");
+                const companyId = localStorage.getItem("companyId");
                 await api.put(`/api/${companyId}/designations/${currentDesignation.id}`, {
                     name: currentDesignation.name,
                     departmentCode: currentDesignation.departmentCode,
@@ -87,7 +87,7 @@ const DesignationsList = () => {
         );
         if (result.isConfirmed) {
             try {
-                const companyId = sessionStorage.getItem("companyId");
+                const companyId = localStorage.getItem("companyId");
                 await api.delete(`/api/${companyId}/designations/${designationId}`);
                 Alert.success("Designation deleted successfully!");
                 fetchDesignations();

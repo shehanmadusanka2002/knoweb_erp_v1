@@ -47,7 +47,7 @@ const AllProjects = () => {
   const [editDescription, setEditDescription] = useState('');
   const [editTotalCost, setEditTotalCost] = useState('');
 
-  const companyId = sessionStorage.getItem('companyId');
+  const companyId = localStorage.getItem('companyId');
 
   const fetchProjects = async () => {
     try {

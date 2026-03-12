@@ -7,10 +7,12 @@ com\inventory\subscription\model\PaymentRecord$PaymentRecordBuilder.class
 com\inventory\subscription\enums\CompanyStatus.class
 com\inventory\subscription\dto\SystemAccessResponse$SystemAccessResponseBuilder.class
 com\inventory\subscription\util\JsonListConverter.class
+com\inventory\subscription\dto\SubscriptionDetailsDTO$SubscriptionDetailsDTOBuilder.class
 com\inventory\subscription\repository\SystemSubscriptionRepository.class
 com\inventory\subscription\model\CompanyTenant.class
 com\inventory\subscription\model\CompanyTenant$CompanyTenantBuilder.class
 com\inventory\subscription\dto\SystemAccessResponse$1.class
+com\inventory\subscription\dto\SubscriptionDetailsDTO.class
 com\inventory\subscription\model\PaymentRecord.class
 com\inventory\subscription\repository\PaymentRecordRepository.class
 com\inventory\subscription\service\SubscriptionService.class

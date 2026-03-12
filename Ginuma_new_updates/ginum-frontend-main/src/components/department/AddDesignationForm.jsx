@@ -16,8 +16,8 @@ const AddDesignationForm = () => {
   const [modalTransition, setModalTransition] = useState("opacity-100");
 
   // Get company ID and token from session storage
-  const companyId = sessionStorage.getItem("companyId");
-  const token = sessionStorage.getItem("auth_token");
+  const companyId = localStorage.getItem("companyId");
+  const token = localStorage.getItem("auth_token");
 
   // Handle modal click outside
   const handleModalClick = (e, closeFunction) => {

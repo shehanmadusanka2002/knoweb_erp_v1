@@ -4,7 +4,7 @@ import api from '../../utils/api';
 import Alert from '../Alert/Alert';
 
 const EmployeeSalaries = () => {
-  const companyId = sessionStorage.getItem("companyId");
+  const companyId = localStorage.getItem("companyId");
 
   const [employees, setEmployees] = useState([]);
   const [loading, setLoading] = useState(true);

@@ -1,4 +1,3 @@
-// src/routes/AppRouter.jsx
 import {
   BrowserRouter as Router,
   Routes,
@@ -6,6 +5,7 @@ import {
   Navigate,
 } from "react-router-dom";
 import SsoReceiver from "../components/Auth/SsoReceiver";
+import GlobalLogout from "../pages/GlobalLogout";
 import AddAccountForm from "../components/account/AddAccountForm";
 import AllAccounts from "../components/account/AllAccounts";
 import LandingPage from "../pages/LandingPage";
@@ -62,16 +62,23 @@ import EmployeeSalaries from "../components/payroll/EmployeeSalaries";
 import EditRequests from "../components/requests/EditRequests";
 
 function AppRouter() {
+  // 🚨 DEBUGGING: Log the BASE_URL being used
+  console.log('🔧 [Ginuma Router] BASE_URL:', import.meta.env.BASE_URL);
+  console.log('🔧 [Ginuma Router] Current pathname:', window.location.pathname);
+  console.log('🔧 [Ginuma Router] Current search:', window.location.search);
+  
   return (
     <Router basename={import.meta.env.BASE_URL}>
       <Routes>
-        {/* Root → SSO Login */}
+        {/* Public Routes - NO LAYOUT */}
         <Route path="/" element={<Navigate to="/sso-login" replace />} />
-
-        {/* SSO Login Route */}
         <Route path="/sso-login" element={<SsoReceiver />} />
+        <Route path="/auth/logout" element={<GlobalLogout />} />
+        
+        {/* 🚨 DEBUGGING: Log when routes are rendered */}
+        {console.log('🔧 [Ginuma Router] Public routes registered: /, /sso-login, /auth/logout')}
 
-        {/* Super Admin Routes */}
+        {/* Protected Routes - WITH LAYOUT */}
         <Route
           path="/super-admin"
           element={

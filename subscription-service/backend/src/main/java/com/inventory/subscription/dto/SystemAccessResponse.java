@@ -40,6 +40,11 @@ public class SystemAccessResponse {
     private CompanyStatus status;
     
     /**
+     * Plan type: "TRIAL" or "PAID"
+     */
+    private String planType;
+    
+    /**
      * List of subscribed system codes
      * Examples: ["GINUMA"], ["INVENTORY"], ["GINUMA", "INVENTORY"]
      */
@@ -86,6 +91,7 @@ public class SystemAccessResponse {
                 .companyName(companyTenant.getCompanyName())
                 .contactEmail(companyTenant.getContactEmail())
                 .status(status)
+                .planType(companyTenant.getPlanType())
                 .subscribedSystems(systems)
                 .isActive(status == CompanyStatus.ACTIVE)
                 .isBlocked(status == CompanyStatus.BLOCKED)

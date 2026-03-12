@@ -1,5 +1,6 @@
 package com.inventory.subscription.service;
 
+import com.inventory.subscription.dto.SubscriptionDetailsDTO;
 import com.inventory.subscription.enums.*;
 import com.inventory.subscription.exception.CompanyNotFoundException;
 import com.inventory.subscription.exception.PaymentNotFoundException;
@@ -327,5 +328,90 @@ public class SubscriptionService {
     public List<CompanyTenant> getAllCompanies() {
         log.info("Fetching all companies");
         return companyTenantRepository.findAll();
+    }
+
+    /**
+     * Get subscription details with calculated daysLeft for Main Dashboard
+     */
+    @Transactional(readOnly = true)
+    public List<SubscriptionDetailsDTO> getSubscriptionDetailsForDashboard(Long orgId) {
+        log.info("Fetching subscription details for orgId={}", orgId);
+        
+        List<SystemSubscription> subscriptions = systemSubscriptionRepository.findByCompanyTenant_OrgId(orgId);
+        
+        return subscriptions.stream()
+                .map(this::convertToSubscriptionDetailsDTO)
+                .toList();
+    }
+
+    /**
+     * Convert SystemSubscription entity to SubscriptionDetailsDTO with calculated fields
+     */
+    private SubscriptionDetailsDTO convertToSubscriptionDetailsDTO(SystemSubscription subscription) {
+        LocalDate now = LocalDate.now();
+        LocalDate expiryDate = subscription.getValidUntil();
+        
+        // Calculate days left (positive = days remaining, negative = expired)
+        Integer daysLeft = null;
+        if (expiryDate != null) {
+            daysLeft = (int) java.time.temporal.ChronoUnit.DAYS.between(now, expiryDate);
+        }
+        
+        // Determine plan type based on status
+        String planType;
+        if (subscription.getStatus() == SubscriptionStatus.TRIAL) {
+            planType = "TRIAL";
+        } else if (subscription.getStatus() == SubscriptionStatus.PAID) {
+            planType = "PAID";
+        } else {
+            planType = subscription.getStatus().name();
+        }
+        
+        // Check if subscription is active
+        boolean isActive = subscription.getStatus() != SubscriptionStatus.EXPIRED 
+                && (daysLeft == null || daysLeft >= 0);
+        
+        // Generate status message
+        String statusMessage = generateStatusMessage(subscription.getStatus(), daysLeft, planType);
+        
+        return SubscriptionDetailsDTO.builder()
+                .id(subscription.getId())
+                .orgId(subscription.getCompanyTenant().getOrgId())
+                .systemName(subscription.getSystemName())
+                .planType(planType)
+                .daysLeft(daysLeft)
+                .status(subscription.getStatus())
+                .trialEndDate(subscription.getTrialEndDate())
+                .validUntil(subscription.getValidUntil())
+                .isActive(isActive)
+                .statusMessage(statusMessage)
+                .build();
+    }
+
+    /**
+     * Generate human-readable status message
+     */
+    private String generateStatusMessage(SubscriptionStatus status, Integer daysLeft, String planType) {
+        if (status == SubscriptionStatus.EXPIRED || (daysLeft != null && daysLeft < 0)) {
+            return "Subscription expired. Please renew to continue access.";
+        }
+        
+        if (daysLeft == null) {
+            return "Subscription status unknown.";
+        }
+        
+        if (daysLeft == 0) {
+            return planType + " subscription expires today.";
+        }
+        
+        if (daysLeft <= 7) {
+            return planType + " subscription expires in " + daysLeft + " day" + (daysLeft > 1 ? "s" : "") + ". Renew soon!";
+        }
+        
+        if (daysLeft <= 30) {
+            return planType + " subscription expires in " + daysLeft + " days.";
+        }
+        
+        return planType + " subscription is active (" + daysLeft + " days remaining).";
     }
 }
